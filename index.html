@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alex Morgan — Geopolitics researcher, writer and analyst. Analysis and essays on power, borders and strategy.">
+<meta name="theme-color" content="#0a0e1a">
+<title>Hichem Lotfi — Geopolitics Researcher & Analyst</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+/* ============================================================
+   THEME TOKENS
+============================================================ */
+:root{
+  --bg:#0a0e1a;
+  --bg-2:#0d1220;
+  --surface:#131a2c;
+  --surface-2:#1a2138;
+  --card:#151c30;
+  --text:#f0ece3;
+  --muted:#9aa3b8;
+  --faint:#6b748c;
+  --gold:#d4a843;
+  --gold-2:#e6c46c;
+  --gold-soft:rgba(212,168,67,.10);
+  --gold-line:rgba(212,168,67,.28);
+  --border:rgba(240,236,227,.09);
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+  --shadow-sm:0 10px 30px rgba(0,0,0,.35);
+  --gridline:rgba(212,168,67,.05);
+  --dot:rgba(212,168,67,.10);
+  --btn-ink:#191405;
+  --quote-ov:rgba(10,14,26,.82);
+  --input-bg:#10162a;
+  --star-off:#3c445c;
+  --noise-op:.05;
+  --globe-op:.075;
+}
+[data-theme="light"]{
+  --bg:#f4f1e9;
+  --bg-2:#ede8db;
+  --surface:#fffdf7;
+  --surface-2:#f1ecdf;
+  --card:#fffdf7;
+  --text:#1a2333;
+  --muted:#5b6373;
+  --faint:#8a90a0;
+  --gold:#a37e22;
+  --gold-2:#c29a3a;
+  --gold-soft:rgba(163,126,34,.10);
+  --gold-line:rgba(163,126,34,.35);
+  --border:rgba(26,35,51,.12);
+  --shadow:0 24px 55px rgba(40,50,75,.16);
+  --shadow-sm:0 10px 28px rgba(40,50,75,.12);
+  --gridline:rgba(163,126,34,.07);
+  --dot:rgba(163,126,34,.13);
+  --btn-ink:#fffcf4;
+  --quote-ov:rgba(237,232,219,.88);
+  --input-bg:#ffffff;
+  --star-off:#cfd3dd;
+  --noise-op:.035;
+  --globe-op:.13;
+}
+
+/* ============================================================
+   BASE
+============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;line-height:1.65;
+  overflow-x:hidden;
+  transition:background-color .45s ease,color .45s ease;
+}
+::selection{background:var(--gold);color:#141005}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.15}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2a3350;border-radius:6px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* subtle film grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:var(--noise-op);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+
+.container{width:min(1180px,92%);margin-inline:auto;position:relative;z-index:1}
+section{position:relative}
+.section{padding:112px 0}
+
+/* topographic pattern layer */
+.topo::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'><g fill='none' stroke='%23d4a843' stroke-opacity='.07' stroke-width='1'><path d='M-40 90 C 100 40 220 140 360 80 S 600 70 680 100'/><path d='M-40 170 C 110 120 230 210 370 150 S 610 150 680 175'/><path d='M-40 250 C 120 205 240 285 380 230 S 620 225 680 250'/><path d='M-40 330 C 110 290 250 360 390 310 S 615 305 680 330'/><path d='M-40 490 C 120 450 240 520 380 470 S 620 465 680 490'/><path d='M-40 570 C 110 535 250 600 390 555 S 615 550 680 572'/><circle cx='150' cy='420' r='34'/><circle cx='150' cy='420' r='62'/><circle cx='150' cy='420' r='92'/><circle cx='520' cy='520' r='26'/><circle cx='520' cy='520' r='50'/></g></svg>");
+}
+.grid-bg::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);
+  background-size:46px 46px;
+}
+
+/* theme transition helper */
+.animating,.animating *,.animating *::before,.animating *::after{
+  transition:background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s ease !important;
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+============================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001s !important}
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.92rem 1.9rem;border-radius:999px;
+  font-weight:600;font-size:.92rem;letter-spacing:.02em;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,background-color .3s,color .3s,border-color .3s;
+  will-change:transform;
+}
+.btn svg{width:17px;height:17px;transition:transform .3s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-gold{background:var(--gold);color:var(--btn-ink);box-shadow:0 8px 26px rgba(212,168,67,.25)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(212,168,67,.4);background:var(--gold-2)}
+.btn-ghost{border:1px solid var(--gold);color:var(--gold);background:transparent}
+.btn-ghost:hover{transform:translateY(-3px);background:var(--gold-soft);box-shadow:0 10px 26px rgba(212,168,67,.18)}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:74px;
+  display:flex;align-items:center;
+  transition:background-color .35s,border-color .35s,backdrop-filter .35s,box-shadow .35s;
+  border-bottom:1px solid transparent;
+}
+.navbar.scrolled{
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo-mark{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  border:1.5px solid var(--gold);color:var(--gold);
+  font-family:'Playfair Display',serif;font-weight:800;font-size:1rem;letter-spacing:.02em;
+  background:var(--gold-soft);transition:transform .35s,box-shadow .35s;
+}
+.logo:hover .logo-mark{transform:rotate(-8deg);box-shadow:0 6px 18px rgba(212,168,67,.3)}
+.logo-text{font-family:'Playfair Display',serif;font-weight:700;font-size:1.06rem}
+.logo-text em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:2.1rem;align-items:center}
+.nav-link{font-size:.86rem;font-weight:500;letter-spacing:.04em;color:var(--muted);position:relative;padding:6px 0;transition:color .3s}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav-link:hover{color:var(--text)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-link.active{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.icon-btn{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--border);color:var(--muted);background:var(--surface);
+  transition:color .3s,border-color .3s,transform .3s,box-shadow .3s;
+}
+.icon-btn:hover{color:var(--gold);border-color:var(--gold-line);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.icon-btn svg{width:18px;height:18px}
+[data-theme="dark"] .ic-moon{display:none}
+[data-theme="light"] .ic-sun{display:none}
+.menu-btn{display:none}
+@media (max-width:920px){
+  .menu-btn{display:grid}
+  .nav-links{
+    position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:flex-start;
+    gap:0;padding:.5rem 4%;background:var(--surface);border-bottom:1px solid var(--border);
+    box-shadow:0 30px 50px rgba(0,0,0,.35);
+    clip-path:inset(0 0 100% 0);transition:clip-path .4s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-links.open{clip-path:inset(0 0 0 0)}
+  .nav-link{display:block;width:100%;padding:.95rem .4rem;border-bottom:1px solid var(--border)}
+  .nav-link:last-child{border-bottom:none}
+  .nav-link::after{display:none}
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.4px);background-size:26px 26px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 55% at 78% 40%,rgba(212,168,67,.09),transparent 65%),
+             radial-gradient(45% 45% at 12% 85%,rgba(70,110,180,.08),transparent 60%);
+}
+[data-theme="light"] .hero::before{
+  background:radial-gradient(60% 55% at 78% 40%,rgba(163,126,34,.12),transparent 65%),
+             radial-gradient(45% 45% at 12% 85%,rgba(70,110,180,.07),transparent 60%);
+}
+/* graticule globe watermark */
+.hero-globe{
+  position:absolute;right:-14%;top:52%;transform:translateY(-50%);
+  width:min(66vw,860px);color:var(--gold);opacity:var(--globe-op);pointer-events:none;z-index:0;
+}
+.hero-globe .node{animation:nodePulse 3.4s ease-in-out infinite}
+.hero-globe .n2{animation-delay:1.2s}
+.hero-globe .n3{animation-delay:2.2s}
+@keyframes nodePulse{0%,100%{opacity:.35}50%{opacity:1}}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+
+.hero-photo-wrap{position:relative;display:flex;justify-content:center}
+.hero-photo{
+  width:min(400px,78vw);aspect-ratio:1;border-radius:50%;position:relative;
+  padding:12px;border:1.5px solid var(--gold-line);
+  background:linear-gradient(145deg,var(--surface),var(--bg-2));
+  box-shadow:var(--shadow);
+}
+.hero-photo::after{
+  content:"";position:absolute;inset:-22px;border-radius:50%;
+  border:1px dashed var(--gold-line);opacity:.55;
+  animation:spinSlow 60s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.hero-photo img{border-radius:50%;width:100%;height:100%;object-fit:cover;filter:grayscale(38%) contrast(1.06) sepia(.12);border:2px solid var(--gold)}
+.photo-badge{
+  position:absolute;bottom:6%;right:2%;z-index:2;
+  display:flex;align-items:center;gap:.55rem;
+  background:var(--surface);border:1px solid var(--gold-line);
+  border-radius:999px;padding:.55rem 1.05rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;
+  color:var(--text);box-shadow:var(--shadow-sm);
+  animation:floatY 5s ease-in-out infinite;
+}
+.photo-badge svg{width:15px;height:15px;color:var(--gold)}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.hero-copy .eyebrow{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem;
+}
+.eyebrow .rule{width:44px;height:1px;background:var(--gold);display:inline-block}
+.hero-title{font-size:clamp(3.1rem,7.4vw,5.4rem);font-weight:800;letter-spacing:-.01em;margin-bottom:.9rem}
+.hero-title em{font-style:italic;color:var(--gold);position:relative}
+.hero-title em::after{content:"";position:absolute;left:0;bottom:.06em;width:100%;height:.14em;background:var(--gold-soft);z-index:-1;display:block}
+.hero-tag{
+  font-size:.8rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:.85rem;margin-bottom:1.4rem;flex-wrap:wrap;
+}
+.hero-tag b{color:var(--gold);font-weight:600}
+.hero-line{font-size:1.18rem;color:var(--muted);max-width:520px;margin-bottom:2.4rem;line-height:1.7}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.6rem;margin-top:3.2rem;flex-wrap:wrap}
+.stat .num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold)}
+.stat .lbl{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:.15rem}
+
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--faint);
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+}
+.scroll-hint span{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:hintDrop 2.2s ease-in-out infinite}
+@keyframes hintDrop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============================================================
+   SECTION HEADS
+============================================================ */
+.sec-head{margin-bottom:3.4rem}
+.sec-kicker{display:inline-flex;align-items:center;gap:.9rem;font-size:.72rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.sec-num{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--gold);font-size:.95rem;letter-spacing:.05em}
+.sec-line{width:52px;height:1px;background:var(--gold-line)}
+.sec-title{font-size:clamp(2.1rem,4.4vw,3.15rem);font-weight:700}
+.sec-title em{font-style:italic;color:var(--gold)}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.about{background:var(--bg-2)}
+.about-lede{max-width:760px;font-size:1.13rem;color:var(--muted);line-height:1.85}
+.about-lede strong{color:var(--text);font-weight:600}
+.about-lede .gld{color:var(--gold)}
+.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:3.4rem}
+.a-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.9rem 1.6rem;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s;
+  position:relative;overflow:hidden;
+}
+.a-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.a-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-sm);border-color:var(--gold-line)}
+.a-card:hover::before{transform:scaleX(1)}
+.chip{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);margin-bottom:1.15rem;transition:transform .4s}
+.a-card:hover .chip{transform:rotate(-6deg) scale(1.06)}
+.chip svg{width:24px;height:24px}
+.a-card h3{font-size:1.15rem;margin-bottom:.45rem}
+.a-card p{font-size:.86rem;color:var(--muted);line-height:1.6}
+
+/* ============================================================
+   CURRENTLY READING / WATCHING
+============================================================ */
+.current{
+  border-block:1px solid var(--gold-line);
+  background:linear-gradient(90deg,rgba(212,168,67,.09),rgba(212,168,67,.02) 55%,rgba(212,168,67,.07));
+  position:relative;z-index:1;
+}
+[data-theme="light"] .current{background:linear-gradient(90deg,rgba(163,126,34,.10),rgba(163,126,34,.03) 55%,rgba(163,126,34,.08))}
+.current-inner{display:flex;justify-content:space-between;align-items:center;gap:1.2rem 3rem;padding:1.05rem 0;flex-wrap:wrap}
+.current-item{display:flex;align-items:center;gap:.9rem;font-size:.92rem;color:var(--muted);min-width:0}
+.current-item .txt{font-family:'Playfair Display',serif;font-style:italic;font-size:1.02rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.current-item svg{width:17px;height:17px;color:var(--gold);flex-shrink:0}
+.pill{
+  display:inline-flex;align-items:center;gap:.5rem;flex-shrink:0;
+  font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-soft);
+  padding:.38rem .8rem;border-radius:999px;
+}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);position:relative;animation:dotPulse 2.4s ease-in-out infinite}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(212,168,67,.5)}
+  55%{box-shadow:0 0 0 7px rgba(212,168,67,0)}
+}
+
+/* ============================================================
+   QUOTE BANNERS
+============================================================ */
+.quote-banner{
+  padding:8.2rem 0;overflow:hidden;text-align:center;
+  background-color:var(--bg-2);
+  background-image:
+    radial-gradient(45% 90% at 50% 50%,rgba(212,168,67,.14),transparent 70%),
+    linear-gradient(var(--quote-ov),var(--quote-ov)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'><g fill='none' stroke='%23d4a843' stroke-opacity='.16' stroke-width='1'><path d='M-40 90 C 100 40 220 140 360 80 S 600 70 680 100'/><path d='M-40 170 C 110 120 230 210 370 150 S 610 150 680 175'/><path d='M-40 250 C 120 205 240 285 380 230 S 620 225 680 250'/><path d='M-40 330 C 110 290 250 360 390 310 S 615 305 680 330'/><path d='M-40 490 C 120 450 240 520 380 470 S 620 465 680 490'/><path d='M-40 570 C 110 535 250 600 390 555 S 615 550 680 572'/><circle cx='150' cy='420' r='34'/><circle cx='150' cy='420' r='62'/><circle cx='150' cy='420' r='92'/><circle cx='520' cy='520' r='26'/><circle cx='520' cy='520' r='50'/></g></svg>");
+  background-attachment:fixed,fixed,fixed;
+  border-block:1px solid var(--border);
+}
+[data-theme="light"] .quote-banner{background-color:#e9e3d2}
+.quote-inner{max-width:820px;margin-inline:auto;padding:0 6%;position:relative;will-change:transform}
+.q-mark{font-family:'Playfair Display',serif;font-size:6.5rem;line-height:.6;color:var(--gold);opacity:.5;display:block;margin-bottom:1.6rem}
+.quote-text{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.35rem);line-height:1.4;margin-bottom:1.6rem}
+.quote-cite{font-size:.76rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.quote-cite::before{content:"";display:block;width:44px;height:1px;background:var(--gold-line);margin:0 auto 1rem}
+
+/* ============================================================
+   BLOG
+============================================================ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.post{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s;
+}
+.post:hover{transform:translateY(-9px);box-shadow:var(--shadow);border-color:var(--gold-line)}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) sepia(.1) contrast(1.03);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.post:hover .thumb img{transform:scale(1.07)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,14,26,.55))}
+.cat-pill{
+  position:absolute;left:16px;bottom:14px;z-index:2;
+  font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:#191405;background:var(--gold);padding:.34rem .75rem;border-radius:999px;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+.post-body{padding:1.7rem 1.6rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.post-title{font-size:1.28rem;line-height:1.35;transition:color .3s}
+.post:hover .post-title{color:var(--gold)}
+.post-ex{font-size:.88rem;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-foot{margin-top:auto;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.post-date{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:inline-flex;align-items:center;gap:.45rem}
+.post-date svg{width:13px;height:13px}
+.read-more{font-size:.82rem;font-weight:600;color:var(--gold);display:inline-flex;align-items:center;gap:.4rem}
+.read-more svg{width:15px;height:15px;transition:transform .3s}
+.read-more:hover svg{transform:translateX(4px)}
+
+/* ============================================================
+   FAVORITES / PICKS
+============================================================ */
+.picks{background:var(--bg-2)}
+.picks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pick{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.9rem 1.7rem;
+  border-top:3px solid var(--accent,var(--gold));
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;
+  position:relative;overflow:hidden;
+}
+.pick::after{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:var(--accent,var(--gold));opacity:.06;transition:transform .5s,opacity .5s}
+.pick:hover{transform:translateY(-7px) scale(1.015);box-shadow:var(--shadow-sm)}
+.pick:hover::after{transform:scale(1.9);opacity:.1}
+.pick-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.pick-chip{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:var(--accent,var(--gold));background:color-mix(in srgb,var(--accent,var(--gold)) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--gold)) 32%,transparent);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pick:hover .pick-chip{transform:rotate(-8deg) scale(1.08)}
+.pick-chip svg{width:23px;height:23px}
+.pick-cat{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,var(--gold))}
+.pick h3{font-size:1.22rem;margin-bottom:.5rem;line-height:1.3}
+.pick p{font-size:.87rem;color:var(--muted);font-style:italic}
+
+/* ============================================================
+   READING LIST
+============================================================ */
+.filter-bar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.filter-btn{
+  padding:.55rem 1.35rem;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  border:1px solid var(--border);color:var(--muted);background:var(--surface);
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+}
+.filter-btn:hover{color:var(--gold);border-color:var(--gold-line);transform:translateY(-2px)}
+.filter-btn.active{background:var(--gold);color:var(--btn-ink);border-color:var(--gold);box-shadow:0 6px 18px rgba(212,168,67,.3)}
+.book-list{display:flex;flex-direction:column;gap:.85rem}
+.book{
+  display:flex;align-items:center;gap:1.35rem;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1rem 1.5rem 1rem 1.1rem;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,background-color .35s,opacity .3s;
+}
+.book:hover{transform:translateX(6px);border-color:var(--gold-line);background:var(--surface-2)}
+.book.hidden{display:none}
+.book.pop{animation:bookPop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes bookPop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cover{
+  width:54px;height:74px;border-radius:5px 9px 9px 5px;flex-shrink:0;position:relative;
+  background:linear-gradient(150deg,var(--c1),var(--c2));
+  box-shadow:inset -4px 0 0 rgba(255,255,255,.14),inset 4px 0 8px rgba(0,0,0,.28),0 6px 16px rgba(0,0,0,.3);
+  display:grid;place-items:center;
+  font-family:'Playfair Display',serif;font-weight:800;font-size:1.5rem;color:rgba(255,252,240,.92);
+  transition:transform .35s;
+}
+.cover::before{content:"";position:absolute;left:6px;top:6%;bottom:6%;width:1.5px;background:rgba(0,0,0,.25)}
+.book:hover .cover{transform:rotate(-4deg) scale(1.05)}
+.book-info{flex:1;min-width:0}
+.book-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1.13rem;line-height:1.3}
+.book-author{font-size:.8rem;color:var(--muted);margin-top:.2rem;letter-spacing:.03em}
+.book-meta{display:flex;align-items:center;gap:1.1rem;flex-shrink:0}
+.book-tag{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);border:1px solid var(--border);padding:.3rem .7rem;border-radius:999px}
+.stars{display:flex;gap:3px}
+.star{width:15px;height:15px;fill:none;stroke:var(--star-off);stroke-width:1.6}
+.star.on{fill:var(--gold);stroke:var(--gold)}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.contact{background:var(--bg-2);overflow:hidden}
+.contact-globe{position:absolute;left:-8%;bottom:-14%;width:min(52vw,640px);color:var(--gold);opacity:calc(var(--globe-op)*.8);pointer-events:none;z-index:0}
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;position:relative;z-index:1}
+.field-group{margin-bottom:1.35rem}
+.field-group label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+.field-group input,.field-group textarea{
+  width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:13px;
+  padding:.95rem 1.15rem;color:var(--text);font-family:inherit;font-size:.95rem;
+  transition:border-color .3s,box-shadow .3s,background-color .3s;
+}
+.field-group textarea{min-height:150px;resize:vertical}
+.field-group input::placeholder,.field-group textarea::placeholder{color:var(--faint)}
+.field-group input:focus,.field-group textarea:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 4px var(--gold-soft);
+}
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.info-row{
+  display:flex;align-items:center;gap:1.1rem;background:var(--card);
+  border:1px solid var(--border);border-radius:16px;padding:1.05rem 1.3rem;
+  transition:transform .35s,border-color .35s,background-color .35s;
+}
+.info-row:hover{transform:translateX(6px);border-color:var(--gold-line);background:var(--surface-2)}
+.info-chip{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);flex-shrink:0}
+.info-chip svg{width:19px;height:19px}
+.info-row .lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.info-row .val{font-size:.98rem;font-weight:500}
+.info-row .val:hover{color:var(--gold)}
+.note-card{
+  margin-top:.6rem;border:1px dashed var(--gold-line);border-radius:16px;padding:1.4rem 1.5rem;
+  background:var(--gold-soft);display:flex;gap:1rem;align-items:flex-start;
+}
+.note-card svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;margin-top:2px}
+.note-card p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.02rem;color:var(--text);line-height:1.6}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer{background:#070a13;color:#aab2c6;border-top:1px solid rgba(212,168,67,.16);position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(40% 80% at 15% 0%,rgba(212,168,67,.08),transparent 60%)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding:4.2rem 0 3rem;position:relative;z-index:1}
+.footer .logo-text{color:#f0ece3}
+.footer-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:#8b93a8;margin-top:1.1rem;max-width:300px;line-height:1.7}
+.footer h4{font-family:'Inter',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#d4a843;margin-bottom:1.3rem}
+.f-link{display:inline-block;padding:.32rem 0;font-size:.9rem;color:#9aa3b8;transition:color .3s,transform .3s}
+.f-link:hover{color:#d4a843;transform:translateX(5px)}
+.socials{display:flex;gap:.7rem}
+.socials a{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid rgba(240,236,227,.12);color:#9aa3b8;background:rgba(255,255,255,.03);
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+}
+.socials a:hover{color:#191405;background:#d4a843;border-color:#d4a843;transform:translateY(-4px);box-shadow:0 10px 22px rgba(212,168,67,.3)}
+.socials svg{width:17px;height:17px}
+.footer-bar{
+  border-top:1px solid rgba(240,236,227,.08);padding:1.4rem 0;position:relative;z-index:1;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  font-size:.8rem;color:#6b748c;
+}
+.footer-bar .dot{color:#d4a843}
+
+/* ============================================================
+   BACK TO TOP + TOAST
+============================================================ */
+.to-top{
+  position:fixed;right:26px;bottom:26px;z-index:1200;
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  background:var(--gold);color:var(--btn-ink);
+  box-shadow:0 12px 30px rgba(212,168,67,.35);
+  opacity:0;transform:translateY(18px);pointer-events:none;
+  transition:opacity .4s,transform .4s,background-color .3s;
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--gold-2);transform:translateY(-3px)}
+.to-top svg{width:20px;height:20px}
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translate(-50%,140%);z-index:1300;
+  display:flex;align-items:center;gap:.7rem;
+  background:var(--surface);color:var(--text);border:1px solid var(--gold-line);
+  padding:.9rem 1.5rem;border-radius:999px;font-size:.88rem;font-weight:500;
+  box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.22,1,.36,1);
+  max-width:88vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;color:var(--gold);flex-shrink:0}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:1024px){
+  .about-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .picks-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .section{padding:88px 0}
+  .hero{padding-top:120px}
+  .hero-grid{grid-template-columns:1fr;gap:3.2rem;text-align:center}
+  .hero-copy .eyebrow,.hero-tag{justify-content:center}
+  .hero-line{margin-inline:auto}
+  .hero-ctas,.hero-stats{justify-content:center}
+  .hero-globe{right:-38%;opacity:calc(var(--globe-op)*.7)}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  .quote-banner{background-attachment:scroll,scroll,scroll;padding:5.5rem 0}
+}
+@media (max-width:680px){
+  .section{padding:76px 0}
+  .blog-grid,.picks-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .current-inner{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .current-item{width:100%}
+  .hero-stats{gap:1.6rem}
+  .book{flex-wrap:wrap;padding:1rem 1.1rem}
+  .book-meta{width:100%;justify-content:space-between;margin-left:0}
+  .hero-photo-wrap{order:0}
+  .photo-badge{right:auto;left:4%}
+  .footer-grid{grid-template-columns:1fr;gap:2.2rem;text-align:left;padding:3.2rem 0 2.4rem}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAVBAR ============================ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="Alex Morgan home">
+      <span class="logo-mark">AM</span>
+      <span class="logo-text">Hichem <em>Lotfi</em></span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#blog">Writings</a></li>
+        <li><a class="nav-link" href="#picks">Picks</a></li>
+        <li><a class="nav-link" href="#shelf">Shelf</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark / light mode">
+        <i data-lucide="sun" class="ic-sun"></i>
+        <i data-lucide="moon" class="ic-moon"></i>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <!-- graticule globe watermark -->
+    <svg class="hero-globe" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <circle cx="450" cy="450" r="420"/>
+      <line x1="450" y1="30" x2="450" y2="870"/>
+      <ellipse cx="450" cy="450" rx="140" ry="420"/>
+      <ellipse cx="450" cy="450" rx="280" ry="420"/>
+      <ellipse cx="450" cy="450" rx="420" ry="70"/>
+      <ellipse cx="450" cy="300" rx="392" ry="55"/>
+      <ellipse cx="450" cy="600" rx="392" ry="55"/>
+      <ellipse cx="450" cy="150" rx="294" ry="40"/>
+      <ellipse cx="450" cy="750" rx="294" ry="40"/>
+      <circle class="node n1" cx="340" cy="330" r="5" fill="currentColor" stroke="none"/>
+      <circle class="node n2" cx="585" cy="490" r="5" fill="currentColor" stroke="none"/>
+      <circle class="node n3" cx="430" cy="610" r="5" fill="currentColor" stroke="none"/>
+    </svg>
+
+    <div class="container hero-grid">
+      <div class="hero-photo-wrap reveal">
+        <div class="hero-photo">
+          <img src="simon.jpg" alt="Portrait of Hichem Lotfi">
+        </div>
+        <div class="photo-badge">
+          <i data-lucide="compass"></i>
+          <span>Field Notes · Kairouan city</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <span class="eyebrow reveal" style="--d:.05s"><span class="rule"></span>Independent Strategic Analysis</span>
+        <h1 class="hero-title reveal" style="--d:.12s">Hichem <em>Lotfi</em></h1>
+        <p class="hero-tag reveal" style="--d:.2s"><b>Geopolitics Researcher</b> · <b>Writer</b> · <b>Analyst</b></p>
+        <p class="hero-line reveal" style="--d:.28s">Exploring the forces that shape nations, borders, and power — one map, one memo, one long essay at a time.</p>
+        <div class="hero-ctas reveal" style="--d:.36s">
+          <a href="#blog" class="btn btn-gold">Read My Blog <i data-lucide="arrow-right"></i></a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch <i data-lucide="mail"></i></a>
+        </div>
+        <div class="hero-stats reveal" style="--d:.46s">
+          <div class="stat"><div class="num">40+</div><div class="lbl">Analyses Published</div></div>
+          <div class="stat"><div class="num">3</div><div class="lbl">Regional Specializations</div></div>
+          <div class="stat"><div class="num">2k</div><div class="lbl">Monthly Readers</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">Scroll<span></span></div>
+  </section>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section id="about" class="section about topo">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker"><span class="sec-num">01</span><span class="sec-line"></span>Who I Am</span>
+        <h2 class="sec-title">About the <em>Analyst</em></h2>
+      </div>
+      <p class="about-lede reveal">
+        I'm Hichem Lotfi — a graduate researcher in <strong>geopolitics and international security</strong>, currently focused on
+        <span class="gld">Eurasian power dynamics</span> and maritime chokepoint strategy. My work sits at the intersection of
+        geography, history, and statecraft: how borders are drawn, why alliances hold or fracture, and where the next
+        fault lines will emerge. I write analytical briefs and long-form essays that translate dense strategic theory
+        into clear, readable insight for people who want to understand <strong>why the map looks the way it does</strong>.
+      </p>
+      <div class="about-grid">
+        <div class="a-card reveal" style="--d:.05s">
+          <div class="chip"><i data-lucide="globe"></i></div>
+          <h3>Geopolitics</h3>
+          <p>Tracking great-power competition, emerging blocs, and the geography beneath the headlines.</p>
+        </div>
+        <div class="a-card reveal" style="--d:.12s">
+          <div class="chip"><i data-lucide="feather"></i></div>
+          <h3>Writing</h3>
+          <p>Long-form essays and weekly briefs that make strategic theory readable without dumbing it down.</p>
+        </div>
+        <div class="a-card reveal" style="--d:.19s">
+          <div class="chip"><i data-lucide="trending-up"></i></div>
+          <h3>Analysis</h3>
+          <p>Structured scenario work — probabilities over predictions, frameworks over hot takes.</p>
+        </div>
+        <div class="a-card reveal" style="--d:.26s">
+          <div class="chip"><i data-lucide="graduation-cap"></i></div>
+          <h3>Research</h3>
+          <p>Academic rigor applied to real-world crises, from archive work to open-source intelligence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CURRENTLY STRIP ============================ -->
+  <div class="current">
+    <div class="container current-inner">
+      <div class="current-item">
+        <span class="pill"><i></i>Reading</span>
+        <i data-lucide="book-open"></i>
+        <span class="txt">The Tragedy of Great Power Politics — John Mearsheimer</span>
+      </div>
+      <div class="current-item">
+        <span class="pill"><i></i>Watching</span>
+        <i data-lucide="tv"></i>
+        <span class="txt">Occupied (Okkupert)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ QUOTE 1 ============================ -->
+  <section class="quote-banner" aria-label="Quote">
+    <div class="quote-inner reveal">
+      <span class="q-mark">&ldquo;</span>
+      <p class="quote-text">In the long run, men hit only what they aim at.</p>
+      <cite class="quote-cite">Henry David Thoreau</cite>
+    </div>
+  </section>
+
+  <!-- ============================ BLOG ============================ -->
+  <section id="blog" class="section grid-bg">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker"><span class="sec-num">02</span><span class="sec-line"></span>Analysis &amp; Essays</span>
+        <h2 class="sec-title">Latest <em>Writings</em></h2>
+      </div>
+      <div class="blog-grid">
+
+        <article class="post reveal" style="--d:.05s">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/euroflank/640/420" alt="Essay thumbnail" loading="lazy">
+            <span class="cat-pill">NATO</span>
+          </div>
+          <div class="post-body">
+            <h3 class="post-title">The Alliance's Eastern Question: NATO After the Drone Age</h3>
+            <p class="post-ex">Deterrence was built for massed armor. Cheap autonomous systems are rewriting the math on the eastern flank — and the budgets haven't caught up with the battlefield.</p>
+            <div class="post-foot">
+              <span class="post-date"><i data-lucide="calendar"></i>Nov 12, 2025</span>
+              <a href="#blog" class="read-more">Read More <i data-lucide="arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" style="--d:.14s">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/strait43/640/420" alt="Essay thumbnail" loading="lazy">
+            <span class="cat-pill">Middle East</span>
+          </div>
+          <div class="post-body">
+            <h3 class="post-title">Chokepoint Politics: The Strait of Hormuz Premium</h3>
+            <p class="post-ex">A fifth of the world's oil squeezes through 21 nautical miles of contested water. What closure scenarios actually look like — beyond the headlines and the price spikes.</p>
+            <div class="post-foot">
+              <span class="post-date"><i data-lucide="calendar"></i>Oct 28, 2025</span>
+              <a href="#blog" class="read-more">Read More <i data-lucide="arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" style="--d:.23s">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/silicon9/640/420" alt="Essay thumbnail" loading="lazy">
+            <span class="cat-pill">Analysis</span>
+          </div>
+          <div class="post-body">
+            <h3 class="post-title">Silicon Statecraft: Export Controls as Grand Strategy</h3>
+            <p class="post-ex">Semiconductor chokepoints have quietly replaced oil as the lever of coercion between great powers. A framework for reading the chip war's next phase.</p>
+            <div class="post-foot">
+              <span class="post-date"><i data-lucide="calendar"></i>Oct 09, 2025</span>
+              <a href="#blog" class="read-more">Read More <i data-lucide="arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ QUOTE 2 ============================ -->
+  <section class="quote-banner" aria-label="Quote">
+    <div class="quote-inner reveal">
+      <span class="q-mark">&ldquo;</span>
+      <p class="quote-text">Geography is the most fundamental factor in foreign policy.</p>
+      <cite class="quote-cite">Halford Mackinder</cite>
+    </div>
+  </section>
+
+  <!-- ============================ FAVORITES / PICKS ============================ -->
+  <section id="picks" class="section picks topo">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker"><span class="sec-num">03</span><span class="sec-line"></span>Influences</span>
+        <h2 class="sec-title">What Shapes <em>My Thinking</em></h2>
+      </div>
+      <div class="picks-grid">
+
+        <div class="pick reveal" style="--d:.03s;--accent:#7fa3c7">
+          <div class="pick-top">
+            <div class="pick-chip"><i data-lucide="tv"></i></div>
+            <span class="pick-cat">Best TV Show</span>
+          </div>
+          <h3>House of Cards</h3>
+          <p>A masterclass in political maneuvering.</p>
+        </div>
+
+        <div class="pick reveal" style="--d:.09s;--accent:#d4a843">
+          <div class="pick-top">
+            <div class="pick-chip"><i data-lucide="book-open"></i></div>
+            <span class="pick-cat">Best Book</span>
+          </div>
+          <h3>The Grand Chessboard — Zbigniew Brzezinski</h3>
+          <p>The blueprint for understanding Eurasian power.</p>
+        </div>
+
+        <div class="pick reveal" style="--d:.15s;--accent:#c96f4a">
+          <div class="pick-top">
+            <div class="pick-chip"><i data-lucide="clapperboard"></i></div>
+            <span class="pick-cat">Best Film</span>
+          </div>
+          <h3>Syriana</h3>
+          <p>A raw and honest look at oil politics.</p>
+        </div>
+
+        <div class="pick reveal" style="--d:.21s;--accent:#6fb3a0">
+          <div class="pick-top">
+            <div class="pick-chip"><i data-lucide="podcast"></i></div>
+            <span class="pick-cat">Best Podcast</span>
+          </div>
+          <h3>The Red Line</h3>
+          <p>Geopolitics explained beautifully.</p>
+        </div>
+
+        <div class="pick reveal" style="--d:.27s;--accent:#9a8cc7">
+          <div class="pick-top">
+            <div class="pick-chip"><i data-lucide="newspaper"></i></div>
+            <span class="pick-cat">Best Article</span>
+          </div>
+          <h3>The End of History? — Francis Fukuyama</h3>
+          <p>A provocative thesis that still sparks debate.</p>
+        </div>
+
+        <div class="pick reveal" style="--d:.33s;--accent:#c75b6b">
+          <div class="pick-top">
+            <div class="pick-chip"><i data-lucide="brain"></i></div>
+            <span class="pick-cat">Most Influential Thinker</span>
+          </div>
+          <h3>Henry Kissinger</h3>
+          <p>Say what you will — the man understood power.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ QUOTE 3 ============================ -->
+  <section class="quote-banner" aria-label="Quote">
+    <div class="quote-inner reveal">
+      <span class="q-mark">&ldquo;</span>
+      <p class="quote-text">Power is the great aphrodisiac.</p>
+      <cite class="quote-cite">Henry Kissinger</cite>
+    </div>
+  </section>
+
+  <!-- ============================ READING LIST ============================ -->
+  <section id="shelf" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker"><span class="sec-num">04</span><span class="sec-line"></span>Library</span>
+        <h2 class="sec-title">The <em>Shelf</em></h2>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter books">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="classic">Classic</button>
+        <button class="filter-btn" data-filter="modern">Modern</button>
+        <button class="filter-btn" data-filter="regional">Regional</button>
+      </div>
+
+      <div class="book-list" id="bookList">
+        <div class="book reveal" data-cat="classic" style="--d:.02s">
+          <div class="cover" style="--c1:#3a2b3f;--c2:#1e1626">P</div>
+          <div class="book-info">
+            <div class="book-title">The Prince</div>
+            <div class="book-author">Niccolò Machiavelli</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Classic</span>
+            <span class="stars" data-rating="5" aria-label="Rated 5 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="classic" style="--d:.06s">
+          <div class="cover" style="--c1:#2c3e63;--c2:#141d33">D</div>
+          <div class="book-info">
+            <div class="book-title">Diplomacy</div>
+            <div class="book-author">Henry Kissinger</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Classic</span>
+            <span class="stars" data-rating="5" aria-label="Rated 5 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="modern" style="--d:.1s">
+          <div class="cover" style="--c1:#8a6d2b;--c2:#4d3d16">W</div>
+          <div class="book-info">
+            <div class="book-title">World Order</div>
+            <div class="book-author">Henry Kissinger</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Modern</span>
+            <span class="stars" data-rating="4" aria-label="Rated 4 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="modern" style="--d:.14s">
+          <div class="cover" style="--c1:#4f2d33;--c2:#2a161c">D</div>
+          <div class="book-info">
+            <div class="book-title">Destined for War</div>
+            <div class="book-author">Graham Allison</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Modern</span>
+            <span class="stars" data-rating="4" aria-label="Rated 4 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="modern" style="--d:.18s">
+          <div class="cover" style="--c1:#2e4a46;--c2:#172825">A</div>
+          <div class="book-info">
+            <div class="book-title">The Art of Strategy</div>
+            <div class="book-author">Avinash Dixit &amp; Barry Nalebuff</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Modern</span>
+            <span class="stars" data-rating="4" aria-label="Rated 4 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="regional" style="--d:.22s">
+          <div class="cover" style="--c1:#31543e;--c2:#182e22">P</div>
+          <div class="book-info">
+            <div class="book-title">Prisoners of Geography</div>
+            <div class="book-author">Tim Marshall</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Regional</span>
+            <span class="stars" data-rating="5" aria-label="Rated 5 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="modern" style="--d:.26s">
+          <div class="cover" style="--c1:#54482a;--c2:#2d2617">W</div>
+          <div class="book-info">
+            <div class="book-title">Why Nations Fail</div>
+            <div class="book-author">Daron Acemoglu &amp; James A. Robinson</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Modern</span>
+            <span class="stars" data-rating="5" aria-label="Rated 5 out of 5"></span>
+          </div>
+        </div>
+
+        <div class="book reveal" data-cat="regional" style="--d:.3s">
+          <div class="cover" style="--c1:#5c2e2e;--c2:#301717">O</div>
+          <div class="book-info">
+            <div class="book-title">On China</div>
+            <div class="book-author">Henry Kissinger</div>
+          </div>
+          <div class="book-meta">
+            <span class="book-tag">Regional</span>
+            <span class="stars" data-rating="4" aria-label="Rated 4 out of 5"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section id="contact" class="section contact topo">
+    <svg class="contact-globe" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <circle cx="450" cy="450" r="420"/>
+      <line x1="450" y1="30" x2="450" y2="870"/>
+      <ellipse cx="450" cy="450" rx="140" ry="420"/>
+      <ellipse cx="450" cy="450" rx="280" ry="420"/>
+      <ellipse cx="450" cy="450" rx="420" ry="70"/>
+      <ellipse cx="450" cy="300" rx="392" ry="55"/>
+      <ellipse cx="450" cy="600" rx="392" ry="55"/>
+      <ellipse cx="450" cy="150" rx="294" ry="40"/>
+      <ellipse cx="450" cy="750" rx="294" ry="40"/>
+    </svg>
+
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker"><span class="sec-num">05</span><span class="sec-line"></span>Connect</span>
+        <h2 class="sec-title">Let's Talk <em>Geopolitics</em></h2>
+      </div>
+
+      <div class="contact-grid">
+        <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST" class="reveal">
+          <div class="field-group">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="field-group">
+            <label for="fEmail">Email</label>
+            <input type="email" id="fEmail" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field-group">
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" name="message" placeholder="Tell me what you're working on — a paper, a podcast, a debate worth having..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold">Send Message <i data-lucide="send"></i></button>
+        </form>
+
+        <div class="contact-info">
+          <a class="info-row reveal" style="--d:.05s" href="mailto:alex.morgan@geobrief.com">
+            <span class="info-chip"><i data-lucide="mail"></i></span>
+            <span><span class="lbl">Email</span><br><span class="val">alex.morgan@geobrief.com</span></span>
+          </a>
+          <a class="info-row reveal" style="--d:.12s" href="https://x.com" target="_blank" rel="noopener">
+            <span class="info-chip"><i data-lucide="twitter"></i></span>
+            <span><span class="lbl">Twitter / X</span><br><span class="val">@alexgmorgan</span></span>
+          </a>
+          <a class="info-row reveal" style="--d:.19s" href="https://linkedin.com" target="_blank" rel="noopener">
+            <span class="info-chip"><i data-lucide="linkedin"></i></span>
+            <span><span class="lbl">LinkedIn</span><br><span class="val">/in/alexmorgan-geo</span></span>
+          </a>
+          <div class="note-card reveal" style="--d:.26s">
+            <i data-lucide="message-square-text"></i>
+            <p>Open to collaboration, research, and conversation — especially on Eurasian security, political risk, and anything with a good map. Expect a reply within 48 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo">
+          <span class="logo-mark">AM</span>
+          <span class="logo-text">Hichem <em>Lotfi</em></span>
+        </a>
+        <p class="footer-quote">"The study of geopolitics is the study of survival."</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a class="f-link" href="#about">About</a></li>
+          <li><a class="f-link" href="#blog">Writings</a></li>
+          <li><a class="f-link" href="#picks">Picks</a></li>
+          <li><a class="f-link" href="#shelf">Shelf</a></li>
+          <li><a class="f-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <div class="socials">
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="Twitter / X"><i data-lucide="twitter"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+          <a href="mailto:alex.morgan@geobrief.com" aria-label="Email"><i data-lucide="mail"></i></a>
+          <a href="#blog" aria-label="RSS feed"><i data-lucide="rss"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Hichem Lotfi · All views strictly my own.</span>
+      <span>Read maps, not headlines.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="to-top" id="toTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg><span id="toastMsg"></span></div>
+
+<script>
+/* ---------- Icons ---------- */
+lucide.createIcons();
+
+/* ---------- Star ratings ---------- */
+document.querySelectorAll('.stars').forEach(function(s){
+  var r = parseInt(s.dataset.rating, 10) || 0, out = '';
+  for (var i = 0; i < 5; i++) {
+    out += '<svg class="star' + (i < r ? ' on' : '') + '" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+  }
+  s.innerHTML = out;
+});
+
+/* ---------- Theme toggle (dark default, persisted) ---------- */
+var root = document.documentElement,
+    toggleBtn = document.getElementById('themeToggle'),
+    saved = null;
+try { saved = localStorage.getItem('am-theme'); } catch(e){}
+if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+
+toggleBtn.addEventListener('click', function(){
+  var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.body.classList.add('animating');
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('am-theme', next); } catch(e){}
+  setTimeout(function(){ document.body.classList.remove('animating'); }, 500);
+});
+
+/* ---------- Navbar: scrolled state, mobile menu, active link ---------- */
+var navbar = document.getElementById('navbar'),
+    navLinks = document.getElementById('navLinks'),
+    menuBtn = document.getElementById('menuBtn'),
+    toTop = document.getElementById('toTop');
+
+menuBtn.addEventListener('click', function(){
+  var open = navLinks.classList.toggle('open');
+  menuBtn.innerHTML = '';
+  var i = document.createElement('i');
+  i.setAttribute('data-lucide', open ? 'x' : 'menu');
+  menuBtn.appendChild(i);
+  lucide.createIcons();
+});
+navLinks.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){
+    navLinks.classList.remove('open');
+    menuBtn.innerHTML = '';
+    var i = document.createElement('i');
+    i.setAttribute('data-lucide', 'menu');
+    menuBtn.appendChild(i);
+    lucide.createIcons();
+  });
+});
+
+var linkMap = {};
+document.querySelectorAll('.nav-link').forEach(function(l){
+  linkMap[l.getAttribute('href').slice(1)] = l;
+});
+var activeObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting) {
+      document.querySelectorAll('.nav-link').forEach(function(l){ l.classList.remove('active'); });
+      var l = linkMap[en.target.id];
+      if (l) l.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+['about','blog','picks','shelf','contact'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) activeObs.observe(el);
+});
+
+/* ---------- Scroll reveal ---------- */
+var revealObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting) {
+      en.target.classList.add('in');
+      revealObs.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+
+/* ---------- Reading list filter ---------- */
+var filterBar = document.getElementById('filterBar'),
+    books = Array.prototype.slice.call(document.querySelectorAll('#bookList .book'));
+
+filterBar.addEventListener('click', function(e){
+  var btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  filterBar.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var f = btn.dataset.filter;
+  books.forEach(function(b){
+    var show = (f === 'all' || b.dataset.cat === f);
+    b.classList.toggle('hidden', !show);
+    if (show) {
+      b.classList.remove('pop');
+      void b.offsetWidth; /* restart animation */
+      b.classList.add('pop');
+    }
+  });
+});
+
+/* ---------- Contact form (demo intercept over Formspree placeholder) ---------- */
+var form = document.getElementById('contactForm'),
+    toast = document.getElementById('toast'),
+    toastMsg = document.getElementById('toastMsg'),
+    toastTimer = null;
+
+function showToast(msg){
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3600);
+}
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  showToast("Message sent — I'll get back to you within 48 hours.");
+  form.reset();
+});
+
+/* ---------- Scroll: navbar, back-to-top, quote parallax ---------- */
+var quotes = Array.prototype.slice.call(document.querySelectorAll('.quote-inner')),
+    reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    ticking = false;
+
+function onScroll(){
+  var y = window.scrollY;
+  navbar.classList.toggle('scrolled', y > 30);
+  toTop.classList.toggle('show', y > 620);
+  if (!reduced) {
+    var vh = window.innerHeight;
+    quotes.forEach(function(q){
+      var r = q.parentElement.getBoundingClientRect();
+      if (r.bottom > -80 && r.top < vh + 80) {
+        var prog = (r.top + r.height / 2 - vh / 2) / vh;
+        q.style.transform = 'translateY(' + (prog * 42).toFixed(1) + 'px)';
+      }
+    });
+  }
+  ticking = false;
+}
+window.addEventListener('scroll', function(){
+  if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+}, { passive: true });
+onScroll();
+
+toTop.addEventListener('click', function(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
